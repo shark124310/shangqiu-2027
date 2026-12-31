@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030421">
+  <title>2027 新年快乐 · 商丘古城跨年夜</title>
+  <meta name="description" content="在商丘古城的灯火里，一起看新年的第一场烟花，拆开两封写给你的祝福。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 新年快乐 · 商丘古城跨年夜">
+  <meta property="og:description" content="在商丘古城的灯火里，一起看新年的第一场烟花，拆开两封写给你的祝福。">
+  <meta property="og:url" content="https://shark124310.github.io/shangqiu-2027/">
+  <meta property="og:image" content="https://shark124310.github.io/shangqiu-2027/gongyang.png">
+  <meta property="og:image:alt" content="商丘古城拱阳门的灯火和城湖倒影">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="night.css">
+  <script src="sounds.js" defer></script>
+  <script src="fireworks.js" defer></script>
+  <script src="greeting.js" defer></script>
+</head>
+<body>
+  <div class="river" aria-hidden="true"></div>
+  <canvas id="sky" tabindex="0" role="button" aria-label="放一朵烟花"></canvas>
+  <div class="tools">
+    <button id="sound" class="round" aria-pressed="false" title="开启烟花音效" aria-label="开启烟花音效">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/>
+        <path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+    </button>
+    <button id="fullscreen" class="round" aria-pressed="false" title="全屏观看" aria-label="全屏观看">
+      <svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+        <path class="on" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg>
+    </button>
+  </div>
+  <main>
+    <h1>
+      <span lang="en">Happy New Year</span>
+      <svg class="year" viewBox="0 0 516 170" role="img" aria-label="2027">
+        <defs>
+          <linearGradient id="foil" x2="0" y2="1">
+            <stop stop-color="#fff7d5"/><stop offset=".27" stop-color="#ffd284"/>
+            <stop offset=".5" stop-color="#fff6cc"/><stop offset=".74" stop-color="#efac55"/>
+            <stop offset="1" stop-color="#ffeba0"/>
+          </linearGradient>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".69" numOctaves="3" stitchTiles="stitch"/></filter>
+          <path id="two" d="M8 53C13 25 33 7 62 7C90 7 110 22 110 46C110 77 79 94 53 114L24 138C51 130 75 148 99 139Q110 135 116 119L120 120Q114 162 83 162C58 162 31 142 8 163L3 157C26 128 85 87 85 46C85 27 76 16 58 16C38 16 28 27 26 39C39 58 7 68 8 53Z"/>
+          <g id="digits">
+            <use href="#two"/>
+            <path fill-rule="evenodd" d="M190 7C271 7 271 163 190 163C110 163 110 7 190 7ZM190 14C143 14 143 156 190 156C238 156 238 14 190 14Z"/>
+            <use href="#two" x="261"/>
+            <path d="M398 7Q430 14 508 8L510 14C480 58 457 103 449 153Q446 166 430 162Q419 157 425 143Q438 106 492 32L427 32Q403 32 396 57L391 56Z"/>
+          </g>
+          <mask id="ink"><use href="#digits" fill="white"/></mask>
+          <g id="flare">
+            <path d="M0-24Q1-1 18 0Q1 1 0 24Q-1 1-18 0Q-1-1 0-24" fill="white"/>
+            <path d="M-8-9Q0-1 9-8Q1 0 8 9Q0 1-9 8Q-1 0-8-9" fill="#fff7d4"/>
+          </g>
+        </defs>
+        <use href="#digits" fill="url(#foil)" stroke="#ffecb0" stroke-width="1"/>
+        <g mask="url(#ink)" opacity=".55" style="mix-blend-mode:overlay">
+          <rect width="100%" height="100%" filter="url(#grain)"/>
+        </g>
+        <use href="#flare" class="glint" x="83" y="14"/>
+        <use href="#flare" class="glint" transform="translate(157 146) scale(.72)"/>
+        <use href="#flare" class="glint" transform="translate(340 75) scale(.54)"/>
+        <use href="#flare" class="glint" transform="translate(474 13) scale(.85)"/>
+      </svg>
+    </h1>
+    <div id="countdown">
+      <div class="caption"><i></i>距离新年还有<i></i></div>
+      <div class="timer" role="timer" aria-label="距离北京时间 2027 年 1 月 1 日零点">
+        <div><b>00</b>天</div><div><b>00</b>时</div><div><b>00</b>分</div><div><b>00</b>秒</div>
+      </div>
+    </div>
+    <div id="midnight" hidden>
+      <div class="caption"><i></i>新年快乐<i></i></div>
+      <p>愿岁岁平安，年年有你</p>
+    </div>
+    <button class="gold" id="open" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/>
+        <path d="m3 7 9 6 9-6m-18 11 6-6m12 6-6-6"/></svg>拆开新年祝福
+    </button>
+  </main>
+  <div class="hint">
+    <svg viewBox="0 0 24 24"><path d="M10 4c.9 6.5 2 7.7 8 9-6 1-7 2.4-8 9-1-6.6-2-8-8-9 6-1.3 7-2.5 8-9ZM19 2v6m-3-3h6"/></svg>
+    轻触夜空，绽放烟花
+  </div>
+  <dialog aria-labelledby="topic">
+    <article>
+      <button id="close" class="round" aria-label="收起祝福"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <div class="postmark" lang="en">Happy New Year</div>
+      <div id="letter" aria-live="polite" aria-atomic="true">
+        <div id="position"></div>
+        <h2 id="topic"></h2>
+        <p id="message"></p>
+      </div>
+      <div class="caption"><i></i>2027 · 01 · 01<i></i></div>
+      <button id="another" class="gold"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6m-18 11 6-6m12 6-6-6"/></svg>再拆一封</button>
+      <button id="finish" class="gold" hidden><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg>收下祝福</button>
+    </article>
+  </dialog>
+</body>
+</html>
